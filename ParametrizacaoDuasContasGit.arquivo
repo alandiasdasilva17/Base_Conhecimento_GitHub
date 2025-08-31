@@ -1,0 +1,53 @@
+No cenário onde queremos trabalhar com os projetos do Git hub da conta corporativa e também com o git pessoal, acabamos tendo conflitos nas chaves shh
+no momento da realização de clone/push etc.. 
+A solução é criar uma chave ssh para cada conta do git e criar um arquivo de configuração, para o git bash entender quando deve usar a chave do git corporativo
+e quando deve usar a chave do git pessoal. Abaixo, vou explicar o passo a passo para realizar essa parametrização : 
+
+1 - Passo 
+Criar a chave ssh das duas contas do git, conforme exemplo abaixo : 
+
+Criar a chave ssh Rodando o comando para conta 01 : 
+ssh-keygen -t ed25519 -C "contagit01@gmail.com.br"
+Observação : Escolher um nome da arquivo bom para identificar a conta, exemplo : conta01_ed25519
+Criar a chave ssh Rodando o comando para conta 02 : 
+ssh-keygen -t ed25519 -C "contagit02@gmail.com.br"
+Observação : Escolher um nome da arquivo bom para identificar a conta, exemplo : conta02_ed25519
+
+Certifique que foi criada as duas chaves ssh. 
+
+2- Adicione na conta do git hub no caminho abaixo as chaves geradas : 
+
+Github > Configurações > SSH and GPG Keys > SSH keys > New SSH Key
+
+3 - Crie um arquivo config, aonde foi criada as chaves ssh e realiza as parametrizações mencionadas abaixo : 
+
+# Conta Git01
+Host github.com-conta01
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/conta01_ed25519
+# Conta Git02 
+Host github.com-conta02
+	HostName github.com
+	User git
+	IdentityFile ~/.ssh/conta02_ed25519
+
+4 - Realizar clone conforme mencionado abaixo : 
+Caminho ssh do projeto : git@github.com:alandiasdasilva17/Base_Conhecimento_GitHub.git
+
+No comando do clone, precisa informar o host, conforme definido na configuração, exemplo : 
+
+git@github.com-conta01:alandiasdasilva17/Base_Conhecimento_GitHub.git
+git@github.com-conta02:alandiasdasilva17/Base_Conhecimento_GitHub.git
+
+5 - Projetos já clonados, precisa apenas alterar o remote, para ele buscar o hots criado na configuração, exemplo : 
+
+comando para visualizar como está o remote :  $ git remote -v
+
+comando para fazer a alteração, exemplo : git remote set-url origin git@github.com-conta01:wbatd/Automacao.git
+comando para fazer a alteração, exemplo : git remote set-url origin git@github.com-conta02:wbatd/Automacao.git
+
+Dessa forma o clone, push etc.. do projeto, vai usar o host parametrizando na configuração e vai buscar a chave mencionada na configuração do host.
+
+
+ 
