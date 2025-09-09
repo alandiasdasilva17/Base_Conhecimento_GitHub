@@ -50,4 +50,9 @@ comando para fazer a alteração, exemplo : git remote set-url origin git@github
 Dessa forma o clone, push etc.. do projeto, vai usar o host parametrizando na configuração e vai buscar a chave mencionada na configuração do host.
 
 
+
+eval "$(ssh-agent -s)"
+ssh-add C:/Users/Alan.silva/.ssh/wba_nova_ed25519
+
+
  
