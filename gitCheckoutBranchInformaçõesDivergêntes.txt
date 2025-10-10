@@ -1,0 +1,62 @@
+git fetch origin
+git checkout producao
+git reset --hard origin/producao(nome da branch)
+
+.
+quando o git checkout e não traz exatamente as informações da branch
+
+
+
+git fetch origin
+
+O que faz:
+Puxa do repositório remoto (origin) todas as atualizações de branches e commits, sem mexer nos seus arquivos locais ainda.
+
+Por que usar:
+Garante que o Git sabe exatamente o que existe no remoto antes de você tentar atualizar sua branch local.
+
+O que não faz:
+Não altera seus arquivos locais nem muda sua branch atual.
+
+Exemplo visual:
+
+origin/producao: 134 commits novos
+sua producao local: 16 commits diferentes
+
+
+Depois do fetch, o Git sabe disso, mas não altera nada na sua branch local ainda.
+
+2️⃣ git checkout producao
+
+O que faz:
+Muda para a branch producao no seu repositório local.
+
+Por que usar:
+Você precisa estar na branch que quer atualizar antes de aplicar o reset.
+
+O que acontece:
+Se você tiver alterações locais, o Git pode reclamar. Se quiser forçar, você pode usar git checkout -f producao.
+
+3️⃣ git reset --hard origin/producao
+
+O que faz:
+Faz sua branch local producao ficar exatamente igual à origin/producao.
+
+“--hard” significa:
+
+Substitui todos os arquivos no seu diretório de trabalho pelos arquivos do remoto.
+
+Apaga quaisquer commits locais que você tinha (nesse caso, os 16 commits “ahead”).
+
+Por que usar:
+É a forma mais rápida de “reiniciar” a branch local e sincronizá-la totalmente com o remoto.
+
+⚠️ Atenção: tudo que não foi enviado para o remoto será perdido. Se tiver algo importante, faça um backup antes (git branch backup_producao).
+
+💡 Resumo do fluxo:
+
+git fetch origin → Atualiza as informações do remoto.
+
+git checkout producao → Vai para a branch que você quer atualizar.
+
+git reset --hard origin/producao → Sincroniza 100% com a produção no remoto, apagando divergências locais.
